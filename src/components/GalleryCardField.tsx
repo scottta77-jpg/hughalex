@@ -1238,7 +1238,7 @@ const DesktopGallery = ({
     const heroCard = document.querySelector<HTMLElement>("[data-hero-card]");
     const targetIdx = Math.min(Math.max(0, heroCardTargetIndex), Math.max(0, items.length - 1));
     const targetItem = items[targetIdx];
-    if (!heroCard || framed || !isPlayableItem(targetItem)) return;
+    if (!heroCard || heroCard.querySelector("[data-hero-inline-player]") || framed || !isPlayableItem(targetItem)) return;
     let scrollAnim: { stop: () => void } | null = null;
     let timer = 0;
 

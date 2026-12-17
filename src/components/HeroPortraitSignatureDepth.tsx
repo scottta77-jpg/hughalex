@@ -10,6 +10,7 @@ import { GoldCardFace } from "./GoldCardFace";
 import { LightOverlay, PebbleOverlay, TEXTURES } from "./PebbleTexture";
 import { useCoverNextSection } from "../lib/sectionNeighbour";
 import { useFitWidth } from "../lib/useFitWidth";
+import HeroReleasePlayer, { type HeroRelease } from "./HeroReleasePlayer";
 
 export type LensOutline = {
   size: [number, number];
@@ -192,6 +193,10 @@ export default function HeroPortraitSignatureDepth({
   wordmarkSrcs = [],
   cardImageSrc = "",
   cardImageAlt = "",
+  eyebrow,
+  headline,
+  headlineNote,
+  cardRelease,
   signatureText,
   ariaLabel = "Hero section",
   className,
@@ -217,6 +222,10 @@ export default function HeroPortraitSignatureDepth({
   wordmarkSrcs?: string[];
   cardImageSrc?: string;
   cardImageAlt?: string;
+  eyebrow?: string;
+  headline?: string;
+  headlineNote?: string;
+  cardRelease?: HeroRelease;
   signatureText?: string;
   ariaLabel?: string;
   className?: string;
@@ -775,7 +784,7 @@ export default function HeroPortraitSignatureDepth({
         {hasDepth && (
           <div
             ref={frameRef}
-            className="absolute left-1/2 top-[24svh] aspect-[2432/1750] w-[max(280vw,111svh)] -translate-x-1/2 lg:top-[4.5svh] lg:w-[max(88vw,139svh)]"
+            className="absolute left-1/2 top-[32svh] aspect-[2432/1750] w-[max(280vw,111svh)] -translate-x-1/2 lg:top-[4.5svh] lg:w-[max(88vw,139svh)]"
           >
             <img
               ref={placeholderImgRef}
@@ -817,21 +826,51 @@ export default function HeroPortraitSignatureDepth({
         </div>
       </div>
 
-      <div className="absolute left-[var(--gutter)] top-[47%] z-[7] hidden w-[clamp(9rem,13.6vw,13rem)] flex-col gap-[1.5rem] lg:flex">
-        <div className="flex h-[calc(clamp(6.5rem,10vw,9.5rem)*1.465)] items-end">
+      {(eyebrow || headline) && (
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={revealed ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: slow, ease, delay: BASE_DELAY + 0.85 }}
+          className="absolute left-[var(--gutter)] top-[5.75rem] z-[7] max-w-[calc(100%-2*var(--gutter))] lg:top-[14%] lg:max-w-[39vw]"
+        >
+          {eyebrow && <p className="font-mono text-[0.625rem] uppercase tracking-[0.25em] text-[var(--rich)] lg:text-[0.75rem]">{eyebrow}</p>}
+          {headline && (
+            <p
+              className="mt-4 text-[length:clamp(3.25rem,min(12vw,11svh),4.5rem)] font-normal leading-[0.92] tracking-[-0.065em] text-[var(--tint-2)] lg:mt-6 lg:text-[length:clamp(4rem,min(7.5vw,13svh),10rem)]"
+              style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
+            >
+              {headline.split("\n").map((line, index) => (
+                <span key={index} className={cn("block whitespace-nowrap", index > 0 && "italic text-[var(--rich)]")}>
+                  {line}
+                </span>
+              ))}
+            </p>
+          )}
+          {headlineNote && (
+            <p className="mt-4 text-[length:clamp(0.875rem,1.25vw,1.25rem)] leading-[1.3] tracking-[-0.02em] text-[var(--tint-2)] lg:mt-6">
+              <span aria-hidden="true" className="mr-3 inline-block h-px w-7 bg-[var(--rich)] align-middle" />
+              {headlineNote}
+            </p>
+          )}
+        </motion.div>
+      )}
+
+      <div className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-[var(--gutter)] z-[7] flex items-end gap-3 lg:bottom-[6%] lg:w-[clamp(9rem,13.6vw,13rem)] lg:flex-col lg:items-start lg:gap-5">
+        <div className="flex items-end">
           <motion.div
             data-hero-card
             initial={reducedMotion ? false : { opacity: 0, y: 40, rotate: -6 }}
             animate={revealed ? { opacity: 1, y: 0, rotate: 0 } : undefined}
             transition={{ duration: slow, ease, delay: cardDelay }}
-            className="w-[clamp(6.5rem,10vw,9.5rem)]"
+            className="w-[clamp(5rem,21vw,6.5rem)] lg:w-[clamp(6.5rem,10vw,9.5rem)]"
           >
             <motion.div
               animate={reducedMotion ? undefined : { y: [0, -6, 0], rotate: [0, 1, 0] }}
               transition={{ duration: 7, ease: "easeInOut", repeat: Infinity }}
-              className="aspect-[144/211] drop-shadow-[0_0.75rem_1.25rem_color-mix(in_srgb,var(--tint-2)_30%,transparent)]"
+              className="relative aspect-[144/211] drop-shadow-[0_0.75rem_1.25rem_color-mix(in_srgb,var(--tint-2)_30%,transparent)]"
             >
               <GoldCardFace src={cardImageSrc} alt={cardImageAlt} eager sizes="10rem" />
+              {cardRelease && <HeroReleasePlayer release={cardRelease} />}
             </motion.div>
           </motion.div>
         </div>
@@ -840,13 +879,13 @@ export default function HeroPortraitSignatureDepth({
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={revealed ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: slow, ease, delay: cardDelay + 0.3 }}
-          className="text-pretty text-[length:var(--text-body)] leading-[1.3] text-[var(--band-ink,var(--background))]"
+          className="sr-only text-pretty leading-[1.3] text-[var(--band-ink,var(--background))] lg:not-sr-only lg:text-[length:var(--text-body)]"
         >
           {cardText}
         </motion.p>
       </div>
 
-      <div className="absolute inset-x-[var(--gutter)] top-[6.5rem] z-[7] flex flex-row-reverse items-start justify-between gap-[1rem] lg:left-auto lg:right-[var(--gutter)] lg:top-[47%] lg:w-[clamp(9rem,13.6vw,13rem)] lg:flex-col lg:items-stretch lg:justify-start lg:gap-[1.5rem]">
+      <div className="absolute inset-x-[var(--gutter)] top-[17rem] z-[7] hidden flex-row-reverse items-start justify-between gap-[1rem] lg:left-auto lg:right-[var(--gutter)] lg:top-[47%] lg:flex lg:w-[clamp(9rem,13.6vw,13rem)] lg:flex-col lg:items-stretch lg:justify-start lg:gap-[1.5rem]">
         <div className="flex w-[clamp(6.75rem,30vw,8.5rem)] shrink-0 items-end lg:h-[calc(clamp(6.5rem,10vw,9.5rem)*1.465)] lg:w-full">
           {signatureText ? (
             <motion.p
@@ -898,6 +937,7 @@ export default function HeroPortraitSignatureDepth({
           </motion.div>
         </div>
       </div>
+
     </section>
   );
 }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Graph collage</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+      .collage {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 0;
+        width: 100%;
+        height: 100%;
+        background: #0f0d0a;
+      }
+      .collage img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center;
+      }
+      .primary { grid-column: 1; grid-row: 1 / 3; }
+      .second { grid-column: 2; grid-row: 1; }
+      .third { grid-column: 3; grid-row: 1; }
+      .fourth { grid-column: 2; grid-row: 2; }
+      .collage .fifth { grid-column: 3; grid-row: 2; object-position: 80% center; }
+    </style>
+  </head>
+  <body>
+    <main class="collage" aria-label="Five images from Hugh Alexander’s music website">
+      <img class="primary" src="./images/1.webp" alt="Hugh Alexander’s home page" />
+      <img class="second" src="./images/2.webp" alt="The story behind One Day" />
+      <img class="third" src="./images/3.webp" alt="Hugh Alexander’s releases" />
+      <img class="fourth" src="./images/4.webp" alt="Stories behind the songs" />
+      <img class="fifth" src="./images/5.webp" alt="Music and collaboration with Hugh Alexander" />
+    </main>
+  </body>
+</html>

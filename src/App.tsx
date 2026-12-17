@@ -181,8 +181,16 @@ export default function App() {
           title="Hugh Alexander"
           heading="Hugh Alexander"
           backgroundText="HUGH"
+          eyebrow="Faith. Soul. Purpose."
+          headline={"A voice\nof hope."}
+          headlineNote="Shaped by faith."
+          cardRelease={{
+            title: "One Day",
+            audioSrc: `${MEDIA_BASE}/one-day.mp3`,
+            href: "https://hughalexander.bandcamp.com/track/one-day",
+          }}
           description="Hugh Alexander stepped away from music to serve in ministry. When he returned to the studio, his faith in Christ shaped what he sang"
-          cardText="Hugh Alexander’s reggae single finds a reason to give thanks, even on the days when the sun is hard to see."
+          cardText="Hugh Alexander recorded ‘One Day’ during lockdown in Spain, a song calling for unity and hope."
           imageSrc={`${MEDIA_BASE}/hero-portrait-mobile-1600.webp`}
           imageAlt="Portrait of Hugh Alexander."
           diffuseSrc={`${MEDIA_BASE}/hero-diffuse-1600.webp`}
@@ -198,8 +206,8 @@ export default function App() {
           reflectionVideoSrc={`${MEDIA_BASE}/hero-music-video.mp4`}
           wordmarkSrcs={[]}
           signatureText="Hugh Alexander"
-          cardImageSrc={`${MEDIA_BASE}/card-its-the-sunshine-1600.webp`}
-          cardImageAlt="Cover art for It’s the Sunshine by Hugh Alexander."
+          cardImageSrc={`${MEDIA_BASE}/card-one-day-1600.webp`}
+          cardImageAlt="Cover art for One Day by Hugh Alexander."
         />
       </div>
 
@@ -214,9 +222,9 @@ export default function App() {
           scopeWipe
           syncYears
           title="A LIFE IN SONG"
-          heroCardAriaLabel="Play It’s the Sunshine by Hugh Alexander"
-          heroCardTargetIndex={4}
-          heroCardImageSrc={`${MEDIA_BASE}/card-its-the-sunshine-1600.webp`}
+          heroCardAriaLabel="Explore One Day by Hugh Alexander"
+          heroCardTargetIndex={1}
+          heroCardImageSrc={`${MEDIA_BASE}/card-one-day-1600.webp`}
           items={[
             {
               marker: "1980s",
