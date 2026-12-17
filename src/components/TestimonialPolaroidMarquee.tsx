@@ -44,7 +44,11 @@ export default function TestimonialPolaroidMarquee({
     reducedMotion ? "0rem" : `${(10 - Math.min(1, Math.max(0, p)) * 16).toFixed(2)}rem`,
   );
 
-  const words = title.trim().split(/\s+/);
+  const lines = title
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.trim().split(/\s+/).filter(Boolean))
+    .filter((line) => line.length > 0);
   const [darkTriggered, setDarkTriggered] = useState(false);
 
   useEffect(() => {
@@ -198,22 +202,26 @@ export default function TestimonialPolaroidMarquee({
                 : "text-[var(--tint-2)]",
           )}
         >
-          <div className="sr-only">{title}</div>
+          <div className="sr-only">{title.replace(/\s+/g, " ").trim()}</div>
           <div aria-hidden="true">
-            {words.map((word, idx) => (
-              <div
-                key={idx}
-                className="mx-[0.12em] inline-block overflow-hidden pb-[0.2em] -mb-[0.2em] align-top"
-              >
-                <motion.div
-                  variants={{
-                    hidden: { y: "110%" },
-                    show: { y: "0%", transition: { duration: slow, ease } },
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.div>
+            {lines.map((lineWords, lineIdx) => (
+              <div key={lineIdx} className={lines.length > 1 ? "block" : "inline"}>
+                {lineWords.map((word, idx) => (
+                  <div
+                    key={`${lineIdx}-${idx}`}
+                    className="mx-[0.12em] inline-block overflow-hidden pb-[0.2em] -mb-[0.2em] align-top"
+                  >
+                    <motion.div
+                      variants={{
+                        hidden: { y: "110%" },
+                        show: { y: "0%", transition: { duration: slow, ease } },
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.div>
+                  </div>
+                ))}
               </div>
             ))}
           </div>

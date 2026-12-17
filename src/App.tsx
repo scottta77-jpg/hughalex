@@ -74,45 +74,58 @@ const LENS_OUTLINE: LensOutline = {
   size: [1880, 1352],
   lenses: [
     [
-      [702, 295],
-      [718, 290],
-      [742, 286],
-      [768, 283],
-      [791, 283],
-      [798, 286],
-      [801, 300],
-      [802, 316],
-      [800, 332],
-      [795, 344],
-      [786, 350],
-      [770, 354],
-      [752, 355],
-      [733, 354],
-      [718, 351],
-      [711, 343],
-      [706, 328],
-      [703, 311],
+      [700, 444],
+      [706, 434],
+      [721, 429],
+      [750, 426],
+      [785, 425],
+      [825, 427],
+      [862, 431],
+      [891, 436],
+      [904, 442],
+      [908, 452],
+      [907, 470],
+      [903, 492],
+      [897, 514],
+      [889, 535],
+      [878, 551],
+      [861, 562],
+      [836, 567],
+      [805, 569],
+      [773, 568],
+      [744, 563],
+      [725, 554],
+      [713, 539],
+      [706, 519],
+      [702, 494],
+      [700, 468],
     ],
     [
-      [833, 279],
-      [854, 274],
-      [882, 270],
-      [912, 266],
-      [938, 264],
-      [947, 266],
-      [951, 279],
-      [952, 296],
-      [951, 313],
-      [947, 325],
-      [937, 331],
-      [919, 335],
-      [898, 337],
-      [876, 337],
-      [860, 335],
-      [851, 329],
-      [845, 317],
-      [839, 301],
-      [835, 289],
+      [962, 451],
+      [967, 441],
+      [982, 435],
+      [1012, 429],
+      [1050, 425],
+      [1091, 424],
+      [1128, 426],
+      [1152, 430],
+      [1165, 437],
+      [1170, 449],
+      [1171, 472],
+      [1169, 499],
+      [1165, 523],
+      [1158, 542],
+      [1145, 555],
+      [1124, 563],
+      [1096, 568],
+      [1062, 569],
+      [1029, 567],
+      [1004, 560],
+      [988, 550],
+      [978, 534],
+      [971, 513],
+      [966, 491],
+      [963, 470],
     ],
   ],
 };
@@ -168,7 +181,7 @@ export default function App() {
           title="Hugh Alexander"
           heading="Hugh Alexander"
           backgroundText="HUGH"
-          description="Hugh Alexander brings British soul and reggae to gospel. He writes, produces and sings songs about faith when life gets hard."
+          description="Hugh Alexander stepped away from music to serve in ministry. When he returned to the studio, his faith in Christ shaped what he sang"
           cardText="Hugh Alexander’s reggae single finds a reason to give thanks, even on the days when the sun is hard to see."
           imageSrc={`${MEDIA_BASE}/hero-portrait-mobile-1600.webp`}
           imageAlt="Portrait of Hugh Alexander."
@@ -177,11 +190,12 @@ export default function App() {
           alphaSrc={`${MEDIA_BASE}/hero-alpha-1600.webp`}
           lensMaskSrc={`${MEDIA_BASE}/hero-lens-1600.webp`}
           lensOutline={LENS_OUTLINE}
-          lensOpacity={0.26}
+          lensOpacity={0.78}
+          lensPivot={[0.497, 0.633]}
           lensTintSrc={`${MEDIA_BASE}/hero-tint-1600.webp`}
           lensLogoSrc=""
-          reflectionSrc={`${MEDIA_BASE}/photo-outdoor-mic-1600.webp`}
-          reflectionVideoSrc={`${MEDIA_BASE}/hero-reflection.mp4`}
+          reflectionSrc={`${MEDIA_BASE}/hero-video-poster-1600.webp`}
+          reflectionVideoSrc={`${MEDIA_BASE}/hero-music-video.mp4`}
           wordmarkSrcs={[]}
           signatureText="Hugh Alexander"
           cardImageSrc={`${MEDIA_BASE}/card-its-the-sunshine-1600.webp`}
@@ -265,20 +279,20 @@ export default function App() {
         <AboutQuotePolaroids
           overlap={221}
           pageTexture
-          title="ONE DAY BROUGHT HIM BACK TO THE STUDIO."
+          title={"A CALL FOR UNITY.\nRECORDED IN\nA SINGLE DAY."}
           description="During lockdown in Spain, Hugh watched the protests that followed George Floyd’s killing. He wrote ‘One Day’ in response and recorded the music and vocals in a single day."
           items={[
             {
-              imageSrc: `${MEDIA_BASE}/photo-outdoor-mic-800.webp`,
-              imageAlt: "Hugh Alexander singing at an outdoor microphone in Spain",
+              imageSrc: `${MEDIA_BASE}/stack-extra-writing-studio-800.webp`,
+              imageAlt: "Hugh Alexander writing a song in the studio",
             },
             {
-              imageSrc: `${MEDIA_BASE}/still-one-day-story-800.webp`,
-              imageAlt: "Still from Hugh Alexander’s One Day music video",
+              imageSrc: `${MEDIA_BASE}/stack-extra-recording-vocals-800.webp`,
+              imageAlt: "Hugh Alexander recording vocals at a studio microphone",
             },
             {
-              imageSrc: `${MEDIA_BASE}/photo-studio-headshot-800.webp`,
-              imageAlt: "Studio headshot of Hugh Alexander wearing glasses",
+              imageSrc: `${MEDIA_BASE}/stack-extra-studio-portrait-800.webp`,
+              imageAlt: "Hugh Alexander seated in the recording studio",
             },
           ]}
         />
@@ -337,8 +351,8 @@ export default function App() {
                   alt: "Cover art for One Day by Hugh Alexander",
                 },
                 {
-                  src: `${MEDIA_BASE}/stack-one-day-freedom-mix-1600.webp`,
-                  alt: "Cover art for Hugh Alexander’s One Day Freedom Mix",
+                  src: `${MEDIA_BASE}/stack-extra-live-worship-1600.webp`,
+                  alt: "Hugh Alexander singing on stage with one hand raised",
                 },
               ],
               kind: "pair",
@@ -367,8 +381,8 @@ export default function App() {
                   alt: "Soul for Your Soul album cover by Hugh Alexander",
                 },
                 {
-                  src: `${MEDIA_BASE}/stack-outdoor-mic-1600.webp`,
-                  alt: "Hugh Alexander at an outdoor microphone",
+                  src: `${MEDIA_BASE}/stack-blood-speaks-1600.webp`,
+                  alt: "Cover art for The Blood Speaks for Me by Hugh Alexander",
                 },
               ],
               kind: "pair",
@@ -397,8 +411,8 @@ export default function App() {
                   alt: "Cover art for You’re Always Around by Hugh Alexander",
                 },
                 {
-                  src: `${MEDIA_BASE}/stack-love-will-lead-you-home-1600.webp`,
-                  alt: "Cover art for Love Will Lead You Home by Hugh Alexander",
+                  src: `${MEDIA_BASE}/stack-extra-seated-table-1600.webp`,
+                  alt: "Hugh Alexander seated at a studio table with a microphone",
                 },
               ],
               kind: "pair",
@@ -466,12 +480,12 @@ export default function App() {
               ),
               images: [
                 {
-                  src: `${MEDIA_BASE}/stack-studio-headshot-1600.webp`,
-                  alt: "Studio headshot of Hugh Alexander wearing glasses",
+                  src: `${MEDIA_BASE}/stack-extra-light-jacket-1600.webp`,
+                  alt: "Hugh Alexander smiling outdoors in a light jacket",
                 },
                 {
-                  src: `${MEDIA_BASE}/stack-smiling-1600.webp`,
-                  alt: "Hugh Alexander smiling with his arms open",
+                  src: `${MEDIA_BASE}/stack-extra-recording-vocals-1600.webp`,
+                  alt: "Hugh Alexander recording vocals at a studio microphone",
                 },
               ],
               kind: "pair",
@@ -494,11 +508,11 @@ export default function App() {
               imageAlt: "Cover art for You’re Always Around by Hugh Alexander.",
             },
             {
-              imageSrc: `${MEDIA_BASE}/cover-im-coming-home-this-christmas-1600.webp`,
+              imageSrc: `${MEDIA_BASE}/cover-christmas-home-1600.webp`,
               imageAlt: "Cover art for I’m Coming Home This Christmas by Hugh Alexander.",
             },
             {
-              imageSrc: `${MEDIA_BASE}/cover-love-will-lead-you-home-1600.webp`,
+              imageSrc: `${MEDIA_BASE}/cover-lilac-home-1600.webp`,
               imageAlt: "Cover art for Love Will Lead You Home by Hugh Alexander.",
             },
             {
@@ -517,27 +531,27 @@ export default function App() {
       <div id="testimonial" data-section="testimonial">
         <TestimonialPolaroidMarquee
           joinFooter
-          title="Songs for the days we live through"
+          title={"FROM THE STUDIO\nTO THE STAGE"}
           items={[
             {
-              title: "It’s the Sunshine",
-              imageSrc: `${MEDIA_BASE}/cover-its-the-sunshine-800.webp`,
-              imageAlt: "Cover art for It’s the Sunshine by Hugh Alexander",
+              title: "Rehearsal room",
+              imageSrc: `${MEDIA_BASE}/marquee-extra-holding-mic-800.webp`,
+              imageAlt: "Hugh Alexander smiling with a microphone in the rehearsal room",
             },
             {
-              title: "One Day at the mic",
-              imageSrc: `${MEDIA_BASE}/photo-outdoor-mic-800.webp`,
-              imageAlt: "Hugh Alexander at an outdoor microphone",
+              title: "At the studio mic",
+              imageSrc: `${MEDIA_BASE}/marquee-at-the-studio-mic-800.webp`,
+              imageAlt: "Hugh Alexander wearing sunglasses beside a gold studio microphone",
             },
             {
-              title: "One Day on film",
-              imageSrc: `${MEDIA_BASE}/still-one-day-film-800.webp`,
-              imageAlt: "Still from Hugh Alexander’s One Day music video",
+              title: "In the vocal booth",
+              imageSrc: `${MEDIA_BASE}/marquee-recording-vocals-800.webp`,
+              imageAlt: "Hugh Alexander recording vocals with headphones in the studio",
             },
             {
               title: "The Blood Speaks",
-              imageSrc: `${MEDIA_BASE}/still-blood-speaks-800.webp`,
-              imageAlt: "Still from The Blood Speaks for Me by Hugh Alexander",
+              imageSrc: `${MEDIA_BASE}/cover-blood-speaks-800.webp`,
+              imageAlt: "Cover art for The Blood Speaks for Me by Hugh Alexander",
             },
             {
               title: "Soul for Your Soul",
@@ -545,58 +559,53 @@ export default function App() {
               imageAlt: "Soul for Your Soul album cover",
             },
             {
-              title: "Off stage",
-              imageSrc: `${MEDIA_BASE}/photo-off-stage-800.webp`,
-              imageAlt: "Candid photograph of Hugh Alexander seated at a table",
-            },
-            {
-              title: "God Is Real",
-              imageSrc: `${MEDIA_BASE}/cover-god-is-real-800.webp`,
-              imageAlt: "Cover art for God Is Real by Hugh Alexander",
+              title: "In the studio",
+              imageSrc: `${MEDIA_BASE}/marquee-in-the-studio-800.webp`,
+              imageAlt: "Hugh Alexander seated in the recording studio",
             },
             {
               title: "Love Will Lead You Home",
-              imageSrc: `${MEDIA_BASE}/still-love-home-800.webp`,
-              imageAlt: "Still from the Love Will Lead You Home music video",
+              imageSrc: `${MEDIA_BASE}/marquee-love-will-lead-you-home-800.webp`,
+              imageAlt: "Love Will Lead You Home cover art featuring Hugh Alexander in lilac stage light",
             },
             {
-              title: "Sing Like a Child",
-              imageSrc: `${MEDIA_BASE}/cover-sing-like-a-child-800.webp`,
-              imageAlt: "Cover art for Don’t Give Up – Sing Like a Child",
+              title: "Writing in the studio",
+              imageSrc: `${MEDIA_BASE}/marquee-extra-writing-studio-800.webp`,
+              imageAlt: "Hugh Alexander writing lyrics in a notebook at the studio desk",
             },
             {
-              title: "Freedom Mix",
-              imageSrc: `${MEDIA_BASE}/cover-one-day-freedom-mix-800.webp`,
-              imageAlt: "Cover art for Hugh Alexander’s One Day Freedom Mix",
+              title: "Live on stage",
+              imageSrc: `${MEDIA_BASE}/marquee-live-on-stage-800.webp`,
+              imageAlt: "Hugh Alexander singing live on stage under blue lights",
             },
             {
-              title: "You’re Always Around",
-              imageSrc: `${MEDIA_BASE}/cover-youre-always-around-800.webp`,
-              imageAlt: "Cover art for You’re Always Around",
+              title: "Behind the songs",
+              imageSrc: `${MEDIA_BASE}/marquee-extra-seated-table-800.webp`,
+              imageAlt: "Hugh Alexander speaking at a studio microphone",
             },
             {
-              title: "Studio portrait",
-              imageSrc: `${MEDIA_BASE}/photo-studio-headshot-800.webp`,
-              imageAlt: "Studio headshot of Hugh Alexander wearing glasses",
+              title: "Outdoors",
+              imageSrc: `${MEDIA_BASE}/marquee-extra-light-jacket-800.webp`,
+              imageAlt: "Hugh Alexander smiling outdoors in a cream blazer",
             },
             {
               title: "Home for Christmas",
-              imageSrc: `${MEDIA_BASE}/cover-im-coming-home-this-christmas-800.webp`,
-              imageAlt: "Cover art for I’m Coming Home This Christmas",
+              imageSrc: `${MEDIA_BASE}/marquee-im-coming-home-this-christmas-800.webp`,
+              imageAlt: "Cover art for I’m Coming Home This Christmas by Hugh Alexander",
             },
             {
               title: "My Breakthrough",
-              imageSrc: `${MEDIA_BASE}/cover-my-breakthrough-800.webp`,
+              imageSrc: `${MEDIA_BASE}/marquee-cover-my-breakthrough-800.webp`,
               imageAlt: "My Breakthrough cover art, featuring JC Mellow",
             },
             {
-              title: "On camera",
-              imageSrc: `${MEDIA_BASE}/photo-smiling-800.webp`,
-              imageAlt: "Hugh Alexander smiling with his arms open",
+              title: "Between sessions",
+              imageSrc: `${MEDIA_BASE}/marquee-between-sessions-800.webp`,
+              imageAlt: "Hugh Alexander smiling in a yellow pullover",
             },
             {
               title: "Peace and Unity",
-              imageSrc: `${MEDIA_BASE}/cover-peace-and-unity-800.webp`,
+              imageSrc: `${MEDIA_BASE}/marquee-cover-peace-and-unity-800.webp`,
               imageAlt: "Peace and Unity cover art by Hugh Alexander",
             },
           ]}
@@ -609,7 +618,7 @@ export default function App() {
           primaryButton={{ text: "BOOK", href: "#bookings" }}
           imageSrc={`${MEDIA_BASE}/footer-outdoor-mic-1600.webp`}
           imageAlt="Hugh Alexander at an outdoor microphone"
-          panelImageSrc={`${MEDIA_BASE}/panel-cutout-800.webp`}
+          panelImageSrc={`${MEDIA_BASE}/panel-releases-cutout-800.webp`}
           panelImageAlt="Portrait of Hugh Alexander"
           navItems={NAV_ITEMS}
           socials={SOCIALS}

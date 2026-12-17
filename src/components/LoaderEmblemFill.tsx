@@ -49,7 +49,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export default function LoaderEmblemFill({
   imageSrc,
   imageAlt = "Hugh Alexander",
-  videoSrc = "/media/hugh/hero-reflection.mp4",
+  videoSrc = "/media/hugh/hero-music-video.mp4",
   introDelay = 4.4,
   fillDuration = DEFAULT_FILL_DURATION,
   exit = "wipe",

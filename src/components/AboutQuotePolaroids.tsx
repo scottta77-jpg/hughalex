@@ -44,6 +44,12 @@ const useIsDesktop = () =>
   );
 
 const splitQuoteIntoLines = (text: string, lineCount: number): string[] => {
+  if (text.includes("\n")) {
+    return text
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
   const words = text.trim().split(/\s+/);
   if (words.length < lineCount * 2) return [words.join(" ")];
   const targetLen = text.length / lineCount;
@@ -521,7 +527,7 @@ const DesktopAboutQuote = ({
 
         <div className="absolute inset-0 overflow-hidden">
           <canvas ref={canvasRef} aria-hidden="true" className="absolute left-0 top-0 z-10" />
-          <h2 className="sr-only">{title}</h2>
+          <h2 className="sr-only">{title.replace(/\s+/g, " ").trim()}</h2>
           <p className="sr-only">{description}</p>
 
           <div
@@ -801,7 +807,7 @@ export default function AboutQuotePolaroids({
     <section
       ref={sectionRef}
       data-scene
-      aria-label={ariaLabel ?? title}
+      aria-label={ariaLabel ?? title.replace(/\s+/g, " ").trim()}
       className={cn(
         "relative z-[3] overflow-x-clip text-foreground lg:pointer-events-none",
         className,

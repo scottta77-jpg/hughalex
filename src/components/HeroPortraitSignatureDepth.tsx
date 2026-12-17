@@ -186,6 +186,7 @@ export default function HeroPortraitSignatureDepth({
   lensLogoSrc = "",
   lensOutline,
   lensOpacity = 0.75,
+  lensPivot = PIVOT,
   reflectionSrc = "",
   reflectionVideoSrc = "",
   wordmarkSrcs = [],
@@ -210,6 +211,7 @@ export default function HeroPortraitSignatureDepth({
   lensLogoSrc?: string;
   lensOutline?: LensOutline;
   lensOpacity?: number;
+  lensPivot?: [number, number];
   reflectionSrc?: string;
   reflectionVideoSrc?: string;
   wordmarkSrcs?: string[];
@@ -325,7 +327,7 @@ export default function HeroPortraitSignatureDepth({
       uRes: { value: new THREE.Vector2(1, 1) },
       uVideoAspect: { value: 16 / 9 },
       uRect: { value: new THREE.Vector4(-1, -1, 1, 1) },
-      uPivot: { value: new THREE.Vector2(...PIVOT) },
+      uPivot: { value: new THREE.Vector2(lensPivot[0], lensPivot[1]) },
       uAnchor: { value: new THREE.Vector2() },
       uZoom: { value: 4 },
       uLockAnchor: { value: new THREE.Vector2() },
@@ -530,8 +532,8 @@ export default function HeroPortraitSignatureDepth({
       const pointerIn = smoothstep01((elapsed - 1.2) / 0.6);
 
       const rect = uniforms.uRect.value;
-      const anchorX = rect.x + (rect.z - rect.x) * PIVOT[0];
-      const anchorY = rect.y + (rect.w - rect.y) * PIVOT[1];
+      const anchorX = rect.x + (rect.z - rect.x) * lensPivot[0];
+      const anchorY = rect.y + (rect.w - rect.y) * lensPivot[1];
       const lockFactor = 1 - 0.4 * (lockZoom - 1);
 
       uniforms.uZoom.value = 1.2 - 0.2 * zoomIn;
@@ -664,6 +666,7 @@ export default function HeroPortraitSignatureDepth({
     reflectionVideoSrc,
     lensOutline,
     lensOpacity,
+    lensPivot,
   ]);
 
   const titleParts = title.trim().split(/\s+/);
